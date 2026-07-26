@@ -1,0 +1,94 @@
+*(
+    import React, { useState } from 'react';
+    import { useNavigate } from 'react-router-dom';
+    import { LogIn, User, Lock, AlertCircle } from 'lucide-react';
+    import useDocumentTitle from '../hooks/useDocumentTitle';
+    
+    const LoginPage = () => {
+        useDocumentTitle("Đăng nhập");
+        const [username, setUsername] = useState("");
+        const [password, setPassword] = useState("");
+        const [error, setError] = useState("");
+        const navigate = useNavigate();
+    
+        const handleLogin = (e) => {
+            e.preventDefault();
+            
+            if (!username || !password) {
+                setError("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+    
+            // Mock login - anything works
+            const mockUser = { id: 1, name: username, email: `username@example.com` };
+            localStorage.setItem('user', JSON.stringify(mockUser));
+            
+            // Redirect to previous page or home
+            navigate('/');
+        };
+    
+        return (
+            <div className="min-h-[80vh] flex items-center justify-center container">
+                <div className="bg-white p-8 lg:p-12 rounded-[40px] shadow-premium border border-slate-100 w-full max-w-md">
+                    <div className="text-center mb-10">
+                        <div className="w-20 h-20 bg-primary/10 text-primary rounded-3xl flex items-center justify-center mx-auto mb-6">
+                            <LogIn size={40} />
+                        </div>
+                        <h1 className="text-3xl font-black text-text">Chào mừng trở lại</h1>
+                        <p className="text-muted mt-2 font-medium">Đăng nhập để quản lý giỏ hàng của bạn</p>
+                    </div>
+    
+                    <form onSubmit={handleLogin} className="space-y-6">
+                        {error && (
+                            <div className="bg-red-50 text-danger p-4 rounded-2xl border border-red-100 flex items-center gap-3 text-sm font-bold animate-shake">
+                                <AlertCircle size={18} />
+                                {error}
+                            </div>
+                        )}
+    
+                        <div className="space-y-2">
+                            <label className="text-sm font-bold text-text ml-1">Tên đăng nhập</label>
+                            <div className="relative group">
+                                <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-primary transition-colors" size={20} />
+                                <input
+                                    type="text"
+                                    placeholder="admin"
+                                    className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all font-medium"
+                                    value={username}
+                                    onChange={(e) => { setUsername(e.target.value); setError(""); }}
+                                />
+                            </div>
+                        </div>
+    
+                        <div className="space-y-2">
+                            <label className="text-sm font-bold text-text ml-1">Mật khẩu</label>
+                            <div className="relative group">
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-primary transition-colors" size={20} />
+                                <input
+                                    type="password"
+                                    placeholder="••••••••"
+                                    className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all font-medium"
+                                    value={password}
+                                    onChange={(e) => { setPassword(e.target.value); setError(""); }}
+                                />
+                            </div>
+                        </div>
+    
+                        <button type="submit" className="btn btn-primary w-full py-4 text-lg shadow-lg shadow-primary/30">
+                            Đăng nhập ngay
+                        </button>
+                    </form>
+    
+                    <div className="mt-8 pt-8 border-t border-slate-100 text-center">
+                        <p className="text-muted font-medium text-sm">
+                            Chưa có tài khoản? <span className="text-primary font-bold cursor-pointer hover:underline">Đăng ký ngay</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+    
+    export default LoginPage;
+    
+)
